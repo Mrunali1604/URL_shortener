@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}
+My URLs
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+        <h1>My URLs</h1>
+
+        <p class="subtitle">
+            Manage and track all your shortened URLs.
+        </p>
+    </div>
+
+    <a href="{% url 'index' %}" class="primary-link">
+        + Create Short URL
+    </a>
+
+</div>
+
+
+{% if urls %}
+
+<div class="url-grid">
+
+    {% for url in urls %}
+
+    <div class="url-card">
+
+        <div class="url-card-top">
+
+            <div>
+
+                <h3>
+                    <a
+                        href="/{{ url.link_id }}"
+                        target="_blank"
+                    >
+                        /{{ url.link_id }}
+                    </a>
+                </h3>
+
+                <p class="original-url">
+                    {{ url.link }}
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="url-stats">
+
+            <span>
+                📊 {{ url.click_count }} clicks
+            </span>
+
+        </div>
+
+
+        <div class="url-card-actions">
+
+            <a
+                href="{% url 'dashboard' url.link_id %}"
+                class="action-btn"
+            >
+                View Analytics
+            </a>
+
+            <a
+                href="{% url 'delete_url' url.link_id %}"
+                class="action-btn delete-btn"
+            >
+                Delete
+            </a>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+
+{% else %}
+
+<div class="empty-state">
+
+    <h2>No URLs yet</h2>
+
+    <p>
+        You haven't created any shortened URLs yet.
+    </p>
+
+    <a href="{% url 'index' %}" class="primary-link">
+        Create your first URL
+    </a>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

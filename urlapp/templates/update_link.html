@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}
+Update URL
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+        <h1>Update URL</h1>
+
+        <p class="subtitle">
+            Change the destination of your shortened URL.
+        </p>
+    </div>
+
+    <a href="{% url 'my_urls' %}" class="primary-link">
+        ← Back to My URLs
+    </a>
+
+</div>
+
+
+<div class="form-card">
+
+    <div class="current-link">
+
+        <span class="info-label">
+            Short Code
+        </span>
+
+        <span class="short-code">
+            /{{ link.link_id }}
+        </span>
+
+    </div>
+
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="form-group">
+
+            <label for="link">
+                New URL
+            </label>
+
+            <input
+                type="url"
+                id="link"
+                name="link"
+                value="{{ link.link }}"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-actions">
+
+            <button type="submit" class="primary-button">
+                Update URL
+            </button>
+
+            <a
+                href="{% url 'dashboard' link.link_id %}"
+                class="secondary-button"
+            >
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

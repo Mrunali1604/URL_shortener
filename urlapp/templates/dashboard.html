@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+        <h1>Analytics Dashboard</h1>
+
+        <p class="subtitle">
+            Track the performance of your shortened URL.
+        </p>
+    </div>
+
+    <a href="{% url 'my_urls' %}" class="primary-link">
+        ← Back to My URLs
+    </a>
+
+</div>
+
+
+<!-- LINK INFORMATION -->
+
+<div class="dashboard-card">
+
+    <h2>Link Information</h2>
+
+    <div class="info-row">
+        <span class="info-label">Short Code</span>
+
+        <a
+            href="/{{ link.link_id }}"
+            target="_blank"
+            class="short-code"
+        >
+            /{{ link.link_id }}
+        </a>
+    </div>
+
+    <div class="info-row">
+        <span class="info-label">Original URL</span>
+
+        <span class="original-url">
+            {{ link.link }}
+        </span>
+    </div>
+
+    <div class="dashboard-actions">
+
+        <a
+            href="{% url 'update_link' link.link_id %}"
+            class="action-btn"
+        >
+            Edit URL
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- STATISTICS -->
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+
+        <span class="stat-label">
+            Total Clicks
+        </span>
+
+        <span class="stat-value">
+            {{ total_clicks }}
+        </span>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <span class="stat-label">
+            Last Clicked
+        </span>
+
+        <span class="stat-value stat-date">
+
+            {% if last_click %}
+                {{ last_click.timestamp|date:"d M Y, H:i" }}
+            {% else %}
+                No clicks yet
+            {% endif %}
+
+        </span>
+
+    </div>
+
+</div>
+
+
+<!-- RECENT CLICKS -->
+
+<div class="dashboard-card">
+
+    <h2>Recent Clicks</h2>
+
+    {% if recent_clicks %}
+
+    <table>
+
+        <thead>
+
+            <tr>
+                <th>Timestamp</th>
+                <th>IP Address</th>
+                <th>Browser / Device</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for click in recent_clicks %}
+
+            <tr>
+
+                <td>
+                    {{ click.timestamp|date:"d M Y, H:i" }}
+                </td>
+
+                <td>
+                    {{ click.ip_address }}
+                </td>
+
+                <td>
+                    {{ click.user_agent|truncatechars:60 }}
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <h3>No clicks yet</h3>
+
+        <p>
+            Analytics will appear here once someone visits your short URL.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

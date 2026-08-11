@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}
+URL Shortener
+{% endblock %}
+
+{% block content %}
+
+<h1>🔗 URL Shortener</h1>
+
+<p class="subtitle">
+    Paste a long URL below and generate a short URL.
+</p>
+
+<form id="myform">
+
+    {% csrf_token %}
+
+    <input
+        type="url"
+        name="link"
+        placeholder="https://example.com"
+        required
+    >
+
+    <button type="submit">
+        Shorten URL
+    </button>
+
+</form>
+
+<div class="result">
+    <p id="shortened_link">
+        Your shortened URL will appear here.
+    </p>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script>
+$("#myform").submit(function(event) {
+
+    event.preventDefault();
+
+    {% if user.is_authenticated %}
+
+    $.ajax({
+        type: "POST",
+        url: "{% url 'add' %}",
+        data: $(this).serialize(),
+
+        success: function(data) {
+            $("#shortened_link").text(
+                "http://127.0.0.1:8000/" + data
+            );
+        }
+    });
+
+    {% else %}
+
+    window.location.href = "{% url 'login' %}?next=/";
+
+    {% endif %}
+});
+</script>
+
+{% endblock %}
