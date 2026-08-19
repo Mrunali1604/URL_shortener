@@ -165,7 +165,7 @@ def update_link(request, short_code):
         link.link = new_url
         link.save()
 
-        # Remove stale Redis data
+       
         cache.delete(short_code)
 
         return redirect("dashboard", short_code=short_code)
